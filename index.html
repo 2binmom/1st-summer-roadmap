@@ -81,8 +81,14 @@
   nav.toc{
     position:sticky; top:0; z-index:50; background:rgba(255,248,246,0.94);
     backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
-    display:flex; gap:8px; justify-content:center; padding:10px 12px; flex-wrap:wrap;
+    display:flex; gap:8px; padding:10px 12px;
+    /* 폰에서 2줄로 접히지 않도록 한 줄 가로 스크롤 */
+    flex-wrap:nowrap; overflow-x:auto; justify-content:flex-start;
+    scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch; scrollbar-width:none;
   }
+  nav.toc::-webkit-scrollbar{display:none;}
+  nav.toc a{scroll-snap-align:center; flex:0 0 auto;}
+  @media (min-width:760px){ nav.toc{justify-content:center;} }
   nav.toc a{
     font-family:'Jalnan',-apple-system,sans-serif; font-weight:normal;
     font-size:18px; text-decoration:none; padding:9px 18px;
@@ -119,6 +125,15 @@
     background:var(--pink-bg); padding:13px 16px; border-radius:var(--radius);
     margin-bottom:18px;
   }
+
+  /* ── 가이드 탭 ── */
+  .guide-nav{margin-top:18px;}
+  .guide-nav button{
+    width:100%; border:1.5px solid var(--pink); background:var(--pink); color:#fff;
+    border-radius:14px; padding:15px 10px; font-size:14.5px; font-weight:800;
+    cursor:pointer; font-family:inherit; transition:opacity .15s;
+  }
+  .guide-nav button:hover{opacity:.88;}
 
   /* ── 진행률 ── */
   .progress-wrap{
@@ -330,14 +345,22 @@
 
 <!-- ── 탭 ── -->
 <nav class="toc">
+  <a href="#guide" onclick="showSection('guide', event)">📖 가이드</a>
   <a href="#math" onclick="showSection('math', event)">📐 수학</a>
   <a href="#english" onclick="showSection('english', event)">🔤 영어</a>
   <a href="#etc" onclick="showSection('etc', event)">📦 기타</a>
 </nav>
 
-<!-- ── 인트로 ── -->
-<div class="top-intro">
-  <div class="intro-box">
+<div class="wrap">
+
+  <!-- ============ 가이드 ============ -->
+  <section class="cat-section" id="guide">
+    <div class="section-head">
+      <span class="kicker">GUIDE</span>
+      <h2>📖 시작하기 전에</h2>
+      <p class="sub">이번 방학을 어떤 마음으로 보냈는지 먼저 들려드릴게요</p>
+    </div>
+    <div class="intro-box">
     안녕하세요 :) <strong>투빈맘</strong>이에요 💖<br><br>
     이번 여름방학은 3주 남짓이라 이것저것 많이 하기보다는 <strong>초1 성빈이에게 지금 필요한 수학과 영어</strong>에 조금 더 집중해봤어요.<br><br>
     1학기에는 공부량을 늘리기보다 <strong>매일 꾸준히 하는 루틴을 만드는 것</strong>에 집중했다면, 이번 여름방학에는 그 루틴을 유지하면서 <strong>수학과 영어를 한 단계씩 확장해보는 것</strong>을 목표로 했답니다!<br><br>
@@ -349,9 +372,10 @@
       <span>📦 기타 2종</span>
     </div>
   </div>
-</div>
-
-<div class="wrap">
+    <div class="guide-nav">
+      <button type="button" onclick="showSection('math')">📐 수학부터 보기 →</button>
+    </div>
+  </section>
 
   <!-- ============ 수학 ============ -->
   <section class="cat-section" id="math">
@@ -851,9 +875,9 @@ document.addEventListener("keydown", function(e){
 
 function initActiveSection(){
   const hash = location.hash.replace("#", "");
-  const valid = ["math", "english", "etc"];
+  const valid = ["guide", "math", "english", "etc"];
   const hasHash = valid.indexOf(hash) >= 0;
-  const target = hasHash ? hash : "math";
+  const target = hasHash ? hash : "guide";
   showSection(target, null, {skipScroll:true, skipHash:!hasHash});
   if (!hasHash){
     /* 브라우저가 뒤늦게 스크롤을 복원하는 경우까지 덮어쓴다 */
