@@ -144,6 +144,14 @@
     cursor:pointer; font-family:inherit; transition:opacity .15s;
   }
   .guide-nav button:hover{opacity:.88;}
+  .tab-nav{display:flex; gap:8px; margin-top:20px;}
+  .tab-nav button{
+    flex:1; border:1.5px solid var(--line); background:#fff; color:var(--pink-deep);
+    border-radius:14px; padding:14px 10px; font-size:13.5px; font-weight:800;
+    cursor:pointer; font-family:inherit; transition:all .15s;
+  }
+  .tab-nav button:hover{background:var(--pink-bg); border-color:var(--pink-light);}
+  .tab-nav button.main{background:var(--pink); border-color:var(--pink); color:#fff;}
 
   /* ── 진행률 ── */
   .progress-wrap{
@@ -225,6 +233,7 @@
     font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:999px; z-index:2;
   }
   .card-body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:9px; flex:1;}
+  .card-sub{font-size:11.5px; font-weight:800; color:var(--pink-deep);}
   .card-body h3{font-size:15px; margin:0; line-height:1.45;}
   .card-body h3 a{text-decoration:none; color:inherit;}
   .card-body h3 a:hover{color:var(--pink-deep);}
@@ -411,6 +420,10 @@
       <button class="reset-btn" onclick="resetDone(this)">🔄 초기화</button>
     </div>
     <div id="grid-math"></div>
+    <div class="tab-nav">
+      <button type="button" onclick="showSection('guide')">← 가이드</button>
+      <button type="button" class="main" onclick="showSection('english')">🔤 영어 보기 →</button>
+    </div>
   </section>
 
   <!-- ============ 영어 ============ -->
@@ -433,6 +446,10 @@
       <button class="reset-btn" onclick="resetDone(this)">🔄 초기화</button>
     </div>
     <div id="grid-english"></div>
+    <div class="tab-nav">
+      <button type="button" onclick="showSection('math')">← 수학</button>
+      <button type="button" class="main" onclick="showSection('etc')">📦 기타 보기 →</button>
+    </div>
   </section>
 
   <!-- ============ 기타 ============ -->
@@ -454,6 +471,9 @@
       <button class="reset-btn" onclick="resetDone(this)">🔄 초기화</button>
     </div>
     <div id="grid-etc"></div>
+    <div class="tab-nav">
+      <button type="button" onclick="showSection('english')">← 영어</button>
+    </div>
   </section>
 
 </div>
@@ -506,7 +526,7 @@ if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 const ITEMS = {
   math: [
     {
-      slug:"math-01", ext:"png",
+      slug:"math-01", ext:"png", subject:"문장제 · 서술형",
       title:"나 혼자 푼다 바빠 수학 문장제 2-1",
       keywords:"바빠 이지스에듀 문장제 서술형 나혼자푼다",
       amount:"하루 2장씩",
@@ -519,7 +539,7 @@ const ITEMS = {
       link:"https://link.coupang.com/a/ehzX86rIrc", linkType:"coupang"
     },
     {
-      slug:"math-02", ext:"png",
+      slug:"math-02", ext:"png", subject:"개념 수학",
       title:"그림으로 개념 잡는 초등수학 2-1",
       keywords:"기적학습연구소 개념 인강 그림 초등수학",
       amount:"하루 4~5장씩",
@@ -532,7 +552,7 @@ const ITEMS = {
       link:"https://link.coupang.com/a/ehBXZPdXMW", linkType:"coupang"
     },
     {
-      slug:"math-03", ext:"png",
+      slug:"math-03", ext:"png", subject:"사고력 수학",
       title:"영재 사고력수학 필즈 베이직 중 (초1용)",
       keywords:"필즈 사고력 영재 매쓰러닝 베이직",
       amount:"하루 2장씩",
@@ -545,7 +565,7 @@ const ITEMS = {
       link:"https://link.coupang.com/a/f4iDu22yvB", linkType:"coupang"
     },
     {
-      slug:"math-04", ext:"png",
+      slug:"math-04", ext:"png", subject:"교과수학 · 심화",
       title:"디딤돌 최상위 수학S 2-1",
       keywords:"디딤돌 최상위 심화 최상위수학 S",
       amount:"하루 2장씩",
@@ -560,7 +580,7 @@ const ITEMS = {
   ],
   english: [
     {
-      slug:"eng-01", ext:"jpg",
+      slug:"eng-01", ext:"jpg", subject:"영어 노출",
       title:"영어 노출 영상 20선 (투빈맘's 영상 자료나눔)",
       keywords:"영상 흘려듣기 노출 유튜브 애니 자료나눔 20선",
       amount:"매일 60분 이상~",
@@ -573,7 +593,7 @@ const ITEMS = {
       link:"https://www.instagram.com/reel/DbXI6fzJNiH/?utm_source=ig_web_copy_link", linkType:"insta"
     },
     {
-      slug:"eng-02", ext:"jpg",
+      slug:"eng-02", ext:"jpg", subject:"화상영어 · AI 복습",
       title:"VIPKid Everyday English + 다이노AI 복습",
       keywords:"화상영어 브이아이피키드 다이노 원어민 말하기 스피킹 AI",
       amount:"하루 1회씩",
@@ -586,7 +606,7 @@ const ITEMS = {
       link:"https://kr.dinoai.ai/website/payment/sku/?id=26&channel=K2000GH&tracecode=IH2606009", linkType:"site"
     },
     {
-      slug:"eng-03", ext:"jpg",
+      slug:"eng-03", ext:"jpg", subject:"사이트워드",
       title:"Scholastic Nonfiction Sight Word Readers (Level A~D)",
       keywords:"사이트워드 사이트 워드 스콜라스틱 리더스 논픽션 집중듣기 집듣",
       amount:"하루 3권씩",
@@ -599,7 +619,7 @@ const ITEMS = {
       link:"https://link.coupang.com/a/f4kPWwjpwy", linkType:"coupang"
     },
     {
-      slug:"eng-04", ext:"jpg",
+      slug:"eng-04", ext:"jpg", subject:"낭독",
       title:"낭독 루틴 (사이트워드 리더스 활용)",
       keywords:"낭독 소리내어읽기 리딩 유창성 사이트워드",
       amount:"하루 1권씩",
@@ -612,7 +632,7 @@ const ITEMS = {
       link:"https://link.coupang.com/a/f4kPWwjpwy", linkType:"coupang"
     },
     {
-      slug:"eng-05", ext:"jpg",
+      slug:"eng-05", ext:"jpg", subject:"라이팅",
       title:"알파벳 라이팅 연습",
       keywords:"알파벳 라이팅 쓰기 writing 대문자 소문자 연습지",
       amount:"하루 2장씩",
@@ -627,7 +647,7 @@ const ITEMS = {
   ],
   etc: [
     {
-      slug:"etc-01", ext:"png",
+      slug:"etc-01", ext:"png", subject:"한자",
       title:"기탄한자 B단계 (B1~B4)",
       keywords:"기탄 한자 어휘 문해력 B단계",
       amount:"하루 1~2장씩",
@@ -640,7 +660,7 @@ const ITEMS = {
       link:"https://link.coupang.com/a/ehCuSiaRMG", linkType:"coupang"
     },
     {
-      slug:"etc-02", ext:"jpg",
+      slug:"etc-02", ext:"jpg", subject:"독서",
       title:"독서 루틴 (투빈맘's 책 자료나눔)",
       keywords:"독서 책 읽기독립 읽기 자료나눔 저학년",
       amount:"하루 1권씩 (50p 전후)",
@@ -692,6 +712,7 @@ function cardHTML(item, catKey){
       ${cover}
       <div class="card-body">
         ${chip}
+        <div class="card-sub">${esc(item.subject)}</div>
         <h3>${title}</h3>
         <p class="role">${esc(item.role)}</p>
         <div class="points"><strong>💡 활용 포인트</strong><ul>${points}</ul></div>
