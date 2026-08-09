@@ -120,15 +120,53 @@
     margin-bottom:18px;
   }
 
-  /* ── 카드 그리드 ── */
-  .grid{
-    display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
-    gap:16px;
+  /* ── 진행률 ── */
+  .progress-wrap{
+    display:flex; align-items:center; gap:10px; font-size:16px; font-weight:700;
+    color:var(--ink); margin-bottom:22px;
   }
+  .progress-bar{flex:1; height:8px; background:var(--pink-bg); border-radius:999px; overflow:hidden;}
+  .progress-bar > i{display:block; height:100%; width:0%; border-radius:999px; transition:width .3s; background:var(--pink);}
+  .reset-btn{
+    background:none; border:1px solid var(--pink-deep); color:var(--pink-deep);
+    font-weight:700; font-size:12px; border-radius:999px; padding:4px 12px;
+    cursor:pointer; white-space:nowrap; font-family:inherit;
+  }
+  .reset-btn:hover{background:var(--pink-deep); color:#fff;}
+
+  /* ── 캐러셀 ── */
+  .level-label{
+    font-size:clamp(17px,3.4vw,21px); font-weight:800; margin:8px 0 14px;
+    display:flex; align-items:center; gap:10px; color:var(--ink);
+  }
+  .level-label .scroll-hint{font-size:12.5px; font-weight:700; color:var(--sub); margin-left:auto;}
+  .carousel-wrap{position:relative;}
+  .carousel-btn{
+    position:absolute; top:130px; transform:translateY(-50%); z-index:5;
+    width:52px; height:52px; border-radius:50%; border:2px solid #fff; cursor:pointer;
+    background:var(--pink); color:#fff; font-size:28px; font-weight:900; line-height:1;
+    display:flex; align-items:center; justify-content:center; font-family:inherit;
+    box-shadow:0 4px 14px rgba(224,86,122,0.4); transition:background .15s, transform .15s, opacity .15s;
+  }
+  .carousel-btn:hover{background:var(--pink-deep); transform:translateY(-50%) scale(1.07);}
+  .carousel-btn:active{transform:translateY(-50%) scale(0.95);}
+  .carousel-btn.prev{left:-10px;}
+  .carousel-btn.next{right:-10px;}
+  .carousel-btn[hidden]{display:none;}
+
+  /* ── 카드 (가로 스크롤) ── */
+  .grid{
+    display:flex; gap:14px; overflow-x:auto; padding:2px 2px 14px;
+    scroll-snap-type:x proximity; -webkit-overflow-scrolling:touch;
+  }
+  .grid::-webkit-scrollbar{height:7px;}
+  .grid::-webkit-scrollbar-track{background:transparent;}
+  .grid::-webkit-scrollbar-thumb{background:var(--pink-light); border-radius:999px;}
   .card{
     background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
     overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;
     transition:transform .15s ease, box-shadow .15s ease; position:relative;
+    flex:0 0 260px; width:260px; scroll-snap-align:start; scroll-margin-top:80px;
   }
   .card:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(224,86,122,0.16);}
   .cover{
@@ -148,6 +186,15 @@
   .cover.link-site::after{content:'🔗 사이트 바로가기';}
   .cover.link-none::after{content:'';}
   .cover:hover::after{opacity:1;}
+  .card.done .cover img{opacity:.5; filter:grayscale(15%);}
+  .stamp{
+    position:absolute; top:50%; left:50%; z-index:3; pointer-events:none;
+    transform:translate(-50%,-50%) rotate(-14deg) scale(0.5);
+    border:4px solid #E0567A; color:#E0567A; background:rgba(255,255,255,0.88);
+    font-size:20px; font-weight:900; letter-spacing:3px; border-radius:10px;
+    padding:6px 16px; opacity:0; transition:opacity .2s ease, transform .25s cubic-bezier(.34,1.56,.64,1);
+  }
+  .card.done .stamp{opacity:1; transform:translate(-50%,-50%) rotate(-14deg) scale(1);}
   .amount-badge{
     position:absolute; top:8px; left:8px; background:rgba(224,86,122,0.92); color:#fff;
     font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:999px; z-index:2;
@@ -169,19 +216,14 @@
   .points ul{margin:0; padding-left:16px;}
   .points li{font-size:12px; line-height:1.7; color:#6B5A20; margin-bottom:3px;}
   .points li:last-child{margin-bottom:0;}
-  .buy-link{
-    margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:6px;
-    background:var(--pink); color:#fff; text-decoration:none;
-    font-size:13px; font-weight:700; padding:9px 14px; border-radius:999px;
-    transition:background .15s;
+  .card-actions{display:flex; align-items:center; justify-content:flex-end; margin-top:auto; padding-top:4px;}
+  .check-btn{
+    width:100%; height:38px; border-radius:999px; border:1.5px solid var(--line);
+    background:#FFF; color:var(--sub); cursor:pointer; font-size:13px; font-weight:700;
+    padding:0 14px; font-family:inherit; transition:all .15s;
   }
-  .buy-link:hover{background:var(--pink-deep);}
-  .buy-link.alt{background:#5A4650;}
-  .buy-link.alt:hover{background:#3A2A33;}
-  .no-link{
-    margin-top:auto; font-size:11.5px; color:#B3A3AC; text-align:center;
-    padding:8px 10px; border:1px dashed var(--line); border-radius:999px;
-  }
+  .check-btn:hover{border-color:var(--pink-light); color:var(--pink-deep);}
+  .check-btn.on{background:var(--pink); border-color:var(--pink); color:#fff;}
 
   /* ── 마무리 ── */
   .summary-box{
@@ -257,18 +299,18 @@
     padding:18px 18px calc(84px + env(safe-area-inset-bottom));
   }
   .search-hint{text-align:center; color:var(--sub); font-size:14px; margin-top:56px; line-height:1.8;}
-  .search-results-grid{
-    display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
-    gap:16px; max-width:920px; margin:0 auto;
-  }
+  .search-results-grid{display:flex; flex-direction:column; gap:14px; max-width:520px; margin:0 auto;}
+  .search-results-grid .card{width:100%; flex:none; scroll-snap-align:none;}
 
   @media (max-width:600px){
-    .grid{grid-template-columns:1fr 1fr; gap:12px;}
-    .search-results-grid{grid-template-columns:1fr 1fr; gap:12px;}
+    .card{flex-basis:220px; width:220px;}
     .card-body{padding:12px 12px 14px;}
     .card-body h3{font-size:13.5px;}
     nav.toc a{font-size:16px; padding:8px 14px;}
     header.hero .insta, header.hero .share-btn{width:100%; justify-content:center;}
+    .carousel-btn{width:44px; height:44px; font-size:24px; top:112px;}
+    .carousel-btn.prev{left:-4px;}
+    .carousel-btn.next{right:-4px;}
   }
 </style>
 </head>
@@ -323,7 +365,13 @@
       바로 최상위 난이도로 넘어가기보다는 「디딤돌 최상위 수학S」로 아이의 현재 수준을 확인하면서 <strong>어려운 문제에 조금씩 익숙해지는 것</strong>부터 시작했답니다 😊
     </div>
     <div class="click-hint">💡 표지 사진을 클릭하면 구매 페이지로 연결돼요</div>
-    <div class="grid" id="grid-math"></div>
+    <div class="progress-wrap">
+      <span>확인한 교재</span>
+      <div class="progress-bar"><i id="bar-math"></i></div>
+      <span id="cnt-math">0/4</span>
+      <button class="reset-btn" onclick="resetDone(this)">🔄 초기화</button>
+    </div>
+    <div id="grid-math"></div>
   </section>
 
   <!-- ============ 영어 ============ -->
@@ -339,7 +387,13 @@
       여기에 알파벳을 줄에 맞춰 써보는 <strong>기초 라이팅 연습</strong>까지 조금씩 추가했답니다 ✏️
     </div>
     <div class="click-hint">💡 표지 사진을 클릭하면 관련 페이지로 연결돼요</div>
-    <div class="grid" id="grid-english"></div>
+    <div class="progress-wrap">
+      <span>확인한 교재</span>
+      <div class="progress-bar"><i id="bar-english"></i></div>
+      <span id="cnt-english">0/5</span>
+      <button class="reset-btn" onclick="resetDone(this)">🔄 초기화</button>
+    </div>
+    <div id="grid-english"></div>
   </section>
 
   <!-- ============ 기타 ============ -->
@@ -354,7 +408,13 @@
       독서는 <strong>혼자 읽는 경험을 쌓아 읽기 독립으로 연결</strong>하는 것을 목표로, 매일 조금씩이라도 혼자 읽는 시간을 갖고 있답니다 📖
     </div>
     <div class="click-hint">💡 표지 사진을 클릭하면 관련 페이지로 연결돼요</div>
-    <div class="grid" id="grid-etc"></div>
+    <div class="progress-wrap">
+      <span>확인한 교재</span>
+      <div class="progress-bar"><i id="bar-etc"></i></div>
+      <span id="cnt-etc">0/2</span>
+      <button class="reset-btn" onclick="resetDone(this)">🔄 초기화</button>
+    </div>
+    <div id="grid-etc"></div>
   </section>
 
   <div class="summary-box">
@@ -562,12 +622,6 @@ const ITEMS = {
   ]
 };
 
-const LINK_LABEL = {
-  coupang: "🛒 쿠팡에서 보기",
-  insta:   "📸 인스타에서 보기",
-  site:    "🔗 사이트 바로가기"
-};
-
 function esc(s){
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
@@ -584,7 +638,8 @@ function cardHTML(item, catKey){
   const coverInner = `
       <span class="amount-badge">${esc(item.amount)}</span>
       <img src="${img}" alt="${esc(item.title)} 표지" loading="lazy"
-           onerror="this.style.display='none'; this.parentElement.insertAdjacentText('beforeend','📘');">`;
+           onerror="this.style.display='none'; this.parentElement.insertAdjacentText('beforeend','📘');">
+      <span class="stamp">완료!</span>`;
 
   const cover = hasLink
     ? `<a class="${coverClass}" href="${esc(item.link)}" target="_blank" rel="${rel}" aria-label="${esc(item.title)} 페이지로 이동">${coverInner}</a>`
@@ -594,32 +649,114 @@ function cardHTML(item, catKey){
     ? `<a href="${esc(item.link)}" target="_blank" rel="${rel}">${esc(item.title)}</a>`
     : esc(item.title);
 
-  const action = hasLink
-    ? `<a class="buy-link${item.linkType === "coupang" ? "" : " alt"}" href="${esc(item.link)}" target="_blank" rel="${rel}">${LINK_LABEL[item.linkType]}</a>`
-    : `<div class="no-link">${esc(item.noLinkText || "구매 링크 없음")}</div>`;
-
   const chip = catKey ? `<span class="cat-chip">${CAT_LABEL[catKey]}</span>` : "";
 
   /* 검색 결과는 본문 카드와 id가 겹치지 않도록 접두사를 다르게 준다 */
   const cardId = (catKey ? "s-card-" : "card-") + item.slug;
 
   return `
-    <div class="card" id="${cardId}">
+    <div class="card" id="${cardId}" data-slug="${item.slug}">
       ${cover}
       <div class="card-body">
         ${chip}
         <h3>${title}</h3>
         <p class="role">${esc(item.role)}</p>
         <div class="points"><strong>💡 활용 포인트</strong><ul>${points}</ul></div>
-        ${action}
+        <div class="card-actions">
+          <button class="check-btn" onclick="toggleDone('${item.slug}')" aria-label="확인 체크">✅ 확인했어요!</button>
+        </div>
       </div>
     </div>`;
 }
 
+const ROW_LABEL = {
+  math:    "📐 수학 교재 4종",
+  english: "🔤 영어 교재 5종",
+  etc:     "📦 한자 · 독서 2종"
+};
+
 function renderAll(){
   Object.keys(ITEMS).forEach(key => {
     const el = document.getElementById("grid-" + key);
-    if (el) el.innerHTML = ITEMS[key].map(cardHTML).join("");
+    if (!el) return;
+    const rowId = "row-" + key;
+    el.innerHTML = `
+      <div class="level-label">${ROW_LABEL[key]} <span class="scroll-hint">옆으로 넘겨보세요 →</span></div>
+      <div class="carousel-wrap">
+        <button type="button" class="carousel-btn prev" onclick="scrollCarousel('${rowId}',-1)" aria-label="이전 카드">‹</button>
+        <div class="grid" id="${rowId}">${ITEMS[key].map(it => cardHTML(it)).join("")}</div>
+        <button type="button" class="carousel-btn next" onclick="scrollCarousel('${rowId}',1)" aria-label="다음 카드">›</button>
+      </div>`;
+  });
+  updateArrows();
+}
+
+function scrollCarousel(gridId, dir){
+  const grid = document.getElementById(gridId);
+  if (!grid) return;
+  const amount = Math.round(grid.clientWidth * 0.85) * dir;
+  grid.scrollBy({left: amount, behavior:"smooth"});
+}
+
+/* 넘길 카드가 없으면 화살표를 숨긴다 (카드가 적은 카테고리 대응) */
+function updateArrows(){
+  document.querySelectorAll(".carousel-wrap").forEach(wrap => {
+    const grid = wrap.querySelector(".grid");
+    if (!grid) return;
+    const scrollable = grid.scrollWidth - grid.clientWidth > 4;
+    const prev = wrap.querySelector(".carousel-btn.prev");
+    const next = wrap.querySelector(".carousel-btn.next");
+    if (prev) prev.hidden = !scrollable || grid.scrollLeft <= 2;
+    if (next) next.hidden = !scrollable || grid.scrollLeft >= grid.scrollWidth - grid.clientWidth - 2;
+    const hint = wrap.previousElementSibling && wrap.previousElementSibling.querySelector(".scroll-hint");
+    if (hint) hint.style.display = scrollable ? "" : "none";
+  });
+}
+
+document.addEventListener("scroll", function(e){
+  if (e.target && e.target.classList && e.target.classList.contains("grid")) updateArrows();
+}, true);
+window.addEventListener("resize", updateArrows);
+
+/* ── 확인 체크 (localStorage) ─────────────────────────────── */
+const DONE_KEY = "2bin_summer_roadmap_done";
+function getDone(){ try { return JSON.parse(localStorage.getItem(DONE_KEY) || "{}"); } catch(e){ return {}; } }
+function setDone(obj){ try { localStorage.setItem(DONE_KEY, JSON.stringify(obj)); } catch(e){} }
+
+function toggleDone(slug){
+  const done = getDone();
+  done[slug] = !done[slug];
+  setDone(done);
+  applyDoneState();
+}
+
+function resetDone(btn){
+  if (btn._resetTimer) clearTimeout(btn._resetTimer);
+  try { localStorage.removeItem(DONE_KEY); } catch(e){}
+  applyDoneState();
+  btn.textContent = "✅ 초기화 완료!";
+  btn._resetTimer = setTimeout(() => { btn.textContent = "🔄 초기화"; }, 1500);
+}
+
+function applyDoneState(){
+  const done = getDone();
+  /* 같은 교재가 본문·검색 결과에 동시에 있을 수 있으므로 전부 순회한다 */
+  document.querySelectorAll(".card").forEach(card => {
+    const isDone = !!done[card.dataset.slug];
+    card.classList.toggle("done", isDone);
+    const btn = card.querySelector(".check-btn");
+    if (btn){
+      btn.classList.toggle("on", isDone);
+      btn.textContent = isDone ? "✅ 확인 완료!" : "✅ 확인했어요!";
+    }
+  });
+  Object.keys(ITEMS).forEach(key => {
+    const slugs = ITEMS[key].map(i => i.slug);
+    const count = slugs.filter(s => done[s]).length;
+    const bar = document.getElementById("bar-" + key);
+    const cnt = document.getElementById("cnt-" + key);
+    if (bar) bar.style.width = Math.round((count / slugs.length) * 100) + "%";
+    if (cnt) cnt.textContent = count + "/" + slugs.length;
   });
 }
 
@@ -635,6 +772,8 @@ function showSection(id, evt, opts){
   /* 해시를 남기면 새로고침 시 브라우저가 그 위치로 자동 스크롤해버려서,
      첫 진입(기본 탭)일 때는 해시를 쓰지 않는다 */
   if (!opts.skipHash) history.replaceState(null, "", "#" + id);
+  /* 숨겨진 섹션은 폭이 0이라 화살표 계산이 안 되므로, 탭 전환 후 다시 계산한다 */
+  updateArrows();
 }
 
 /* ── 검색 ───────────────────────────────────────────────── */
@@ -681,6 +820,7 @@ function renderSearchResults(){
   }
   container.innerHTML =
     `<div class="search-results-grid">${matches.map(e => cardHTML(e.item, e.catKey)).join("")}</div>`;
+  applyDoneState();
 }
 
 function setBottomNavActive(which){
@@ -749,6 +889,7 @@ function shareKakao(btn){
 
 renderAll();
 initActiveSection();
+applyDoneState();
 </script>
 </body>
 </html>
