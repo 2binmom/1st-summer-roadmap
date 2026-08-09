@@ -22,619 +22,529 @@
     src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_four@1.2/JalnanOTF00.woff') format('woff');
     font-weight:normal; font-style:normal; font-display:swap;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-    background: #FFF8F6;
-    color: #3A2A33;
-    min-height: 100vh;
+  :root{
+    --pink:#FF6B8B; --pink-light:#FF9EB5; --pink-deep:#E0567A; --pink-bg:#FFE9EF;
+    --ink:#3A2A33; --sub:#8A7580; --line:#F5DEE6;
+    --card:#FFFFFF; --bg:#FFF8F6;
+    --radius:16px;
+    --shadow:0 2px 10px rgba(224,86,122,0.08);
   }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block;}
+  a{color:inherit;}
+  .wrap{max-width:920px; margin:0 auto; padding:0 18px 60px;}
+  h1,h2,h3{text-wrap:balance;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--pink); outline-offset:2px; border-radius:4px;}
+  @media (prefers-reduced-motion:reduce){ *{transition:none !important;} }
 
   /* ── 헤더 ── */
-  .header {
-    background: #FFC6C6;
-    color: #3A2A33;
-    padding: 36px 24px 36px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
+  header.hero{
+    background:#FFC6C6; padding:36px 18px 36px; text-align:center;
+    color:var(--ink); position:relative; overflow:hidden;
   }
-  .logo { width: 110px; height: auto; display: block; margin: 0 auto 6px; }
-  .badge {
-    display: inline-block;
-    background: #fff;
-    border: 1px solid rgba(224,86,122,0.35);
-    border-radius: 999px;
-    padding: 6px 14px;
-    font-size: 13px;
-    color: #E0567A;
-    margin-bottom: 14px;
-    font-weight: 700;
+  header.hero .logo{width:120px; height:auto; display:block; margin:0 auto 6px;}
+  header.hero .badge{
+    display:inline-block; background:#fff; border:1px solid rgba(224,86,122,0.35);
+    border-radius:999px; padding:6px 14px; font-size:13px; color:var(--pink-deep);
+    margin-bottom:14px; font-weight:700;
   }
-  .header h1 { font-family: 'Jalnan', -apple-system, sans-serif; font-weight: normal; font-size: 26px; margin-bottom: 8px; }
-  .header p { font-family: 'Jalnan', -apple-system, sans-serif; font-size: 14px; color: #6B4E58; line-height: 1.85; }
-  .ig-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
-    color: white;
-    text-decoration: none;
-    padding: 10px 22px;
-    border-radius: 999px;
-    font-size: 14px;
-    font-weight: 700;
-    margin-top: 14px;
-    transition: opacity 0.15s, transform 0.15s;
+  header.hero h1{
+    font-family:'Jalnan',-apple-system,sans-serif; font-weight:normal;
+    font-size:clamp(21px,5vw,31px); margin:0 0 12px; line-height:1.5; color:var(--ink);
   }
-  .ig-btn:hover { opacity: 0.88; transform: scale(1.03); }
-  .hero-actions {
-    display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;
-    margin-top: 14px;
+  header.hero p{
+    font-family:'Jalnan',-apple-system,sans-serif; color:#6B4E58; font-size:14px;
+    line-height:1.85; margin:0 auto 18px; max-width:520px;
   }
-  .hero-actions .ig-btn { margin-top: 0; }
-  .kakao-share-btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: #FEE500; color: #3A2A33;
-    text-decoration: none; border: none; cursor: pointer; font-family: inherit;
-    padding: 10px 22px; border-radius: 999px; font-size: 14px; font-weight: 700;
-    transition: opacity 0.15s, transform 0.15s;
+  header.hero .hero-actions{display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;}
+  header.hero .insta{
+    display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:700;
+    color:#fff; text-decoration:none; border:1.5px solid transparent; background:var(--pink-deep);
+    padding:8px 16px; border-radius:999px;
   }
-  .kakao-share-btn:hover { opacity: 0.88; transform: scale(1.03); }
-  .kakao-share-btn.copied { background: #FF6B8B; color: #fff; }
+  header.hero .share-btn{
+    display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:700;
+    color:#3A2A33; text-decoration:none; border:1.5px solid transparent; background:#FEE500;
+    padding:8px 16px; border-radius:999px; cursor:pointer; font-family:inherit;
+  }
+  header.hero .share-btn.copied{background:var(--pink-deep); color:#fff;}
 
-  /* ── 인트로 말풍선 ── */
-  .intro-box {
-    max-width: 720px;
-    margin: 32px auto 0;
-    background: #FFFFFF;
-    border: 2px solid #F5DEE6;
-    border-radius: 20px;
-    padding: 24px 28px;
-    font-size: 15px;
-    line-height: 1.9;
-    color: #5A4650;
+  /* ── 상단 인트로 ── */
+  .top-intro{max-width:720px; margin:0 auto; padding:26px 18px 0;}
+
+  /* ── 탭 네비 ── */
+  nav.toc{
+    position:sticky; top:0; z-index:50; background:rgba(255,248,246,0.94);
+    backdrop-filter:blur(6px); border-bottom:1px solid var(--line);
+    display:flex; gap:8px; justify-content:center; padding:10px 12px; flex-wrap:wrap;
+    margin-top:26px;
   }
-  .intro-box strong { color: #E0567A; }
-  .intro-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 16px;
+  nav.toc a{
+    font-family:'Jalnan',-apple-system,sans-serif; font-weight:normal;
+    font-size:18px; text-decoration:none; padding:9px 18px;
+    border-radius:999px; border:1px solid var(--line); background:#FFF; color:var(--pink-deep);
+    white-space:nowrap; transition:all .15s;
   }
-  .intro-badges span {
-    background: #FFE9EF;
-    border: 1px solid #F5DEE6;
-    border-radius: 999px;
-    padding: 5px 14px;
-    font-size: 13px;
-    font-weight: 600;
-    color: #E0567A;
+  nav.toc a:hover{background:var(--pink-bg); border-color:var(--pink-light);}
+  nav.toc a.active{background:var(--pink); border-color:var(--pink); color:#fff;}
+
+  /* ── 섹션 ── */
+  section.cat-section{display:none; padding:34px 0 10px; scroll-margin-top:64px;}
+  section.cat-section.active{display:block;}
+  .section-head{margin-bottom:16px;}
+  .section-head .kicker{
+    display:inline-block; font-size:12.5px; font-weight:800; letter-spacing:.03em;
+    padding:4px 12px; border-radius:999px; margin-bottom:10px;
+    background:var(--pink-bg); color:var(--pink-deep);
+  }
+  .section-head h2{font-size:clamp(20px,4.2vw,26px); margin:0 0 6px;}
+  .section-head .sub{font-size:13.5px; color:var(--sub); margin:0;}
+
+  .intro-box{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:18px 20px; font-size:14.5px; color:#5A4650; margin-bottom:18px; line-height:1.85;
+  }
+  .intro-box strong{color:var(--pink-deep);}
+  .intro-badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+  .intro-badges span{
+    background:var(--pink-bg); border:1px solid var(--line); border-radius:999px;
+    padding:5px 14px; font-size:13px; font-weight:600; color:var(--pink-deep);
+  }
+  .click-hint{
+    text-align:center; font-size:15px; font-weight:800; color:var(--pink-deep);
+    background:var(--pink-bg); padding:13px 16px; border-radius:var(--radius);
+    margin-bottom:18px;
   }
 
-  /* ── 목차 ── */
-  .toc-section {
-    max-width: 900px;
-    margin: 32px auto 0;
-    padding: 0 20px;
+  /* ── 카드 그리드 ── */
+  .grid{
+    display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));
+    gap:16px;
   }
-  .toc-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: #3A2A33;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  .card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    overflow:hidden; box-shadow:var(--shadow); display:flex; flex-direction:column;
+    transition:transform .15s ease, box-shadow .15s ease; position:relative;
   }
-  .toc-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-    gap: 8px;
+  .card:hover{transform:translateY(-2px); box-shadow:0 6px 18px rgba(224,86,122,0.16);}
+  .cover{
+    width:100%; aspect-ratio:1/1; background:#FBEAEE; display:flex; align-items:center;
+    justify-content:center; font-size:40px; color:#fff; position:relative; overflow:hidden;
+    text-decoration:none; padding:10px;
   }
-  .toc-item {
-    background: white;
-    border: 1.5px solid #F5DEE6;
-    border-radius: 10px;
-    padding: 10px 14px;
-    font-size: 13.5px;
-    font-weight: 600;
-    color: #3A2A33;
-    text-decoration: none;
-    transition: all 0.15s;
-    display: flex;
-    align-items: center;
-    gap: 8px;
+  .cover img{width:100%; height:100%; object-fit:contain; transition:transform .2s ease;}
+  .cover:hover img{transform:scale(1.04);}
+  .cover::after{
+    content:'🛒 구매 페이지로 이동'; position:absolute; left:0; right:0; bottom:0;
+    background:linear-gradient(0deg, rgba(58,42,51,.72), transparent);
+    color:#fff; font-size:11.5px; font-weight:700; text-align:center;
+    padding:18px 6px 7px; opacity:0; transition:opacity .15s;
   }
-  .toc-item:hover {
-    background: #FFE9EF;
-    border-color: #FF9EB5;
-    color: #E0567A;
+  .cover.link-insta::after{content:'📸 인스타에서 보기';}
+  .cover.link-site::after{content:'🔗 사이트 바로가기';}
+  .cover.link-none::after{content:'';}
+  .cover:hover::after{opacity:1;}
+  .amount-badge{
+    position:absolute; top:8px; left:8px; background:rgba(224,86,122,0.92); color:#fff;
+    font-size:11.5px; font-weight:700; padding:3px 10px; border-radius:999px; z-index:2;
   }
-  .toc-dot {
-    width: 10px; height: 10px;
-    border-radius: 50%;
-    flex-shrink: 0;
+  .card-body{padding:14px 16px 16px; display:flex; flex-direction:column; gap:9px; flex:1;}
+  .card-body h3{font-size:15px; margin:0; line-height:1.45;}
+  .card-body h3 a{text-decoration:none; color:inherit;}
+  .card-body h3 a:hover{color:var(--pink-deep);}
+  .role{
+    font-size:12.5px; color:#5A4650; margin:0;
+    background:#FAFAFA; border-left:3px solid var(--line);
+    border-radius:8px; padding:8px 11px; line-height:1.65;
   }
-
-  /* ── 본문 컨테이너 ── */
-  .content-wrap {
-    max-width: 900px;
-    margin: 36px auto 0;
-    padding: 0 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 28px;
+  .points{
+    background:#FFF9E6; border:1px solid #FFE9A8; border-radius:10px;
+    padding:11px 13px; margin:0;
   }
-
-  /* ── 카테고리 카드 ── */
-  .step-card {
-    background: white;
-    border-radius: 22px;
-    box-shadow: 0 2px 16px rgba(0,0,0,0.06);
-    border: 1.5px solid #F5DEE6;
-    overflow: hidden;
-    scroll-margin-top: 16px;
+  .points strong{display:block; font-size:11.5px; font-weight:800; color:#B8860B; margin-bottom:5px;}
+  .points ul{margin:0; padding-left:16px;}
+  .points li{font-size:12px; line-height:1.7; color:#6B5A20; margin-bottom:3px;}
+  .points li:last-child{margin-bottom:0;}
+  .buy-link{
+    margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    background:var(--pink); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700; padding:9px 14px; border-radius:999px;
+    transition:background .15s;
   }
-  .step-head {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 22px 24px;
-    color: #3A2A33;
-  }
-  .step-badge {
-    width: 56px; height: 56px;
-    border-radius: 16px;
-    background: rgba(255,255,255,0.55);
-    border: 1.5px solid rgba(58,42,51,0.15);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 26px;
-    flex-shrink: 0;
-  }
-  .step-title-kr { font-size: 19px; font-weight: 800; }
-  .step-title-sub { font-size: 13px; opacity: 0.9; margin-top: 3px; }
-
-  .step-math .step-head { background: linear-gradient(135deg, #C9E3FF, #A8CFFF); }
-  .step-eng  .step-head { background: linear-gradient(135deg, #C4F0DA, #9EE3C0); }
-  .step-hanja .step-head { background: linear-gradient(135deg, #FFE8B8, #FFD98A); }
-  .step-read .step-head { background: linear-gradient(135deg, #FFD6E0, #FFB8CC); }
-
-  .step-body { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 16px; }
-  .step-quote {
-    background: #FAFAFA;
-    border-left: 4px solid #E0E0E0;
-    border-radius: 10px;
-    padding: 14px 18px;
-    font-size: 13.5px;
-    color: #666;
-    line-height: 1.8;
+  .buy-link:hover{background:var(--pink-deep);}
+  .buy-link.alt{background:#5A4650;}
+  .buy-link.alt:hover{background:#3A2A33;}
+  .no-link{
+    margin-top:auto; font-size:11.5px; color:#B3A3AC; text-align:center;
+    padding:8px 10px; border:1px dashed var(--line); border-radius:999px;
   }
 
-  /* ── 교재 아이템 카드 ── */
-  .item-card {
-    border: 1.5px solid #F5DEE6;
-    border-radius: 16px;
-    padding: 18px 20px 20px;
-    background: #FFFDFC;
+  /* ── 마무리 ── */
+  .summary-box{
+    background:var(--pink-bg); border:1px solid #FFC6D6; border-radius:var(--radius);
+    padding:18px 20px; font-size:14px; line-height:1.9; color:#995C71; margin-top:26px;
   }
-  .item-head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
-  .item-title { font-size: 15.5px; font-weight: 800; color: #3A2A33; line-height: 1.5; }
-  .item-amount {
-    background: #FFE9EF;
-    color: #E0567A;
-    font-size: 12.5px;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 999px;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-  .item-role {
-    font-size: 13.5px;
-    color: #8A7580;
-    line-height: 1.7;
-    margin-bottom: 12px;
-  }
-  .item-role strong { color: #5A4650; }
-  .item-points {
-    background: #FFF9E6;
-    border: 1.5px solid #FFE9A8;
-    border-radius: 12px;
-    padding: 14px 16px;
-    margin-bottom: 14px;
-  }
-  .item-points .point-title { font-weight: 800; color: #B8860B; margin-bottom: 6px; display: block; font-size: 12.5px; }
-  .item-points ul { margin-left: 18px; }
-  .item-points li { font-size: 13px; line-height: 1.8; color: #6B5A20; margin-bottom: 3px; }
-  .item-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #FF6B8B;
-    color: white;
-    text-decoration: none;
-    font-size: 13.5px;
-    font-weight: 700;
-    padding: 9px 18px;
-    border-radius: 999px;
-    transition: opacity 0.15s, transform 0.15s;
-  }
-  .item-link:hover { opacity: 0.88; transform: scale(1.03); }
-  .item-link.alt { background: #4A4A4A; }
-  .item-note {
-    font-size: 12.5px;
-    color: #B0A0A8;
-    font-style: italic;
-  }
+  .summary-box strong{font-weight:800; color:var(--pink-deep); display:block; margin-bottom:8px; font-size:14.5px;}
 
-  .term-desc { font-size: 13.5px; color: #8A7580; line-height: 1.8; }
-
-  /* ── 마무리 요약 박스 ── */
-  .summary-box {
-    background: #FFE9EF;
-    border: 1.5px solid #FFC6D6;
-    border-radius: 14px;
-    padding: 18px 20px;
-    font-size: 14px;
-    line-height: 1.9;
-    color: #995C71;
+  footer{
+    text-align:center; padding:46px 18px 60px; color:var(--sub); font-size:12.5px;
+    border-top:1px solid var(--line); margin-top:20px; line-height:1.8;
   }
-  .summary-box .summary-title { font-weight: 800; color: #E0567A; margin-bottom: 8px; display: block; font-size: 14.5px; }
-
-  /* ── 푸터 ── */
-  .footer {
-    text-align: center;
-    padding: 46px 18px 60px;
-    color: #8A7580;
-    font-size: 12.5px;
-    line-height: 1.8;
-    border-top: 1px solid #F5DEE6;
-    margin-top: 40px;
+  footer .warn{
+    background:var(--pink-bg); color:var(--pink-deep); padding:14px 18px;
+    border-radius:12px; display:inline-block; margin-bottom:14px; font-size:12.5px;
   }
-  .footer .warn {
-    background: #FFE9EF;
-    color: #E0567A;
-    padding: 14px 18px;
-    border-radius: 12px;
-    display: inline-block;
-    margin-bottom: 14px;
-    font-size: 12.5px;
-  }
-  .footer a { color: #E0567A; text-decoration: none; font-weight: 700; }
-  .footer a:hover { text-decoration: underline; }
+  footer a{color:var(--pink-deep); font-weight:700; text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
 
-  @media (max-width: 600px) {
-    .header h1 { font-size: 20px; }
-    .toc-grid { grid-template-columns: 1fr 1fr; }
-    .step-head { padding: 18px 18px; }
-    .step-body { padding: 18px 18px 22px; }
-    .step-badge { width: 48px; height: 48px; font-size: 21px; }
-    .step-title-kr { font-size: 17px; }
-    .ig-btn { display: flex; width: 100%; justify-content: center; margin-left: 0; }
-    .hero-actions { flex-direction: column; }
-    .kakao-share-btn { display: flex; width: 100%; justify-content: center; }
+  @media (max-width:600px){
+    .grid{grid-template-columns:1fr 1fr; gap:12px;}
+    .card-body{padding:12px 12px 14px;}
+    .card-body h3{font-size:13.5px;}
+    nav.toc a{font-size:16px; padding:8px 14px;}
+    header.hero .insta, header.hero .share-btn{width:100%; justify-content:center;}
   }
 </style>
 </head>
 <body>
 
 <!-- ── 헤더 ── -->
-<div class="header">
+<header class="hero">
   <img class="logo" src="character.png" alt="투빈맘 캐릭터">
   <span class="badge">📚 투빈맘's 자료나눔</span>
-  <h1>투빈맘's 초1💖 여름방학 로드맵</h1>
+  <h1>투빈맘's 초1💖<br>여름방학 엄마표 로드맵</h1>
   <p>3주 남짓한 여름방학, 초1 성빈이에게 지금 필요한<br>수학·영어에 조금 더 집중했던 저희 집 루틴 그대로 정리했어요 🎬</p>
   <div class="hero-actions">
-    <a class="ig-btn" href="https://www.instagram.com/2bin_mom/?hl=ko" target="_blank">📸 인스타그램 @2bin_mom 바로가기</a>
-    <button type="button" class="kakao-share-btn" onclick="shareKakao(this)">💬 카톡으로 공유</button>
+    <a class="insta" href="https://www.instagram.com/2bin_mom/?hl=ko" target="_blank" rel="noopener">📸 @2bin_mom 인스타 보러가기</a>
+    <button type="button" class="share-btn" onclick="shareKakao(this)">💬 카톡으로 공유</button>
   </div>
-</div>
+</header>
 
 <!-- ── 인트로 ── -->
-<div style="max-width:720px; margin:0 auto; padding:0 20px;">
+<div class="top-intro">
   <div class="intro-box">
     안녕하세요 :) <strong>투빈맘</strong>이에요 💖<br><br>
-    이번 여름방학은 3주 남짓이라 이것저것 많이 하기보다는 <strong>초1 성빈이에게 지금 필요한 수학과 영어</strong>에 조금 더 집중 해봤어요<br><br>
+    이번 여름방학은 3주 남짓이라 이것저것 많이 하기보다는 <strong>초1 성빈이에게 지금 필요한 수학과 영어</strong>에 조금 더 집중해봤어요.<br><br>
     1학기에는 공부량을 늘리기보다 <strong>매일 꾸준히 하는 루틴을 만드는 것</strong>에 집중했다면, 이번 여름방학에는 그 루틴을 유지하면서 <strong>수학과 영어를 한 단계씩 확장해보는 것</strong>을 목표로 했답니다!<br><br>
-    1학기 동안에는 기본 개념과 문장제, 사고력 문제를 조금씩 풀어왔다면 여름방학부터는 <strong>2-1 교과 심화 문제</strong>도 시작했어요. 바로 최상위 난이도로 넘어가기보다는 「디딤돌 최상위 수학S」로 아이의 현재 수준을 확인하면서 어려운 문제에 조금씩 익숙해지는 것부터 시작했답니다.<br><br>
     아직은 어려운 문제를 척척 풀어내는 것보다 <strong>"이런 문제도 있구나!" 경험해보고 조금 더 오래 생각해보는 연습</strong>을 하는 것에 의미를 두고 있어요.<br><br>
-    영어는 1학기 동안 진행했던 파닉스를 마무리하고, 여름방학부터 <strong>사이트워드</strong>를 시작했어요. 형아 경빈이 때 활용했던 스콜라스틱 사이트워드를 성빈이도 시작했는데요, 이번에는 단순히 사이트워드만 익히는 것이 아니라 <strong>집중듣기로 소리와 글자를 연결하고, 직접 소리 내어 낭독</strong>하면서 반복되는 사이트워드를 익히는 방식으로 진행하고 있어요.<br><br>
-    여기에 알파벳을 줄에 맞춰 써보는 <strong>기초 라이팅 연습</strong>까지 조금씩 추가했답니다! 이번 방학도 많이 하는 것보다는 <span style="color:#E0567A; font-weight:700;">성빈이가 할 수 있는 만큼, 다음 단계에 천천히 익숙해지는 것!</span> 그걸 가장 중요하게 생각하며 진행하고 있어요💖
+    이번 방학도 많이 하는 것보다는 <strong>성빈이가 할 수 있는 만큼, 다음 단계에 천천히 익숙해지는 것!</strong> 그걸 가장 중요하게 생각하며 진행하고 있어요 💖
     <div class="intro-badges">
       <span>📐 수학 4종</span>
       <span>🔤 영어 5종</span>
-      <span>🈷️ 한자 1종</span>
-      <span>📖 독서 루틴</span>
+      <span>📦 기타 2종</span>
     </div>
   </div>
 </div>
 
-<!-- ── 목차 ── -->
-<div class="toc-section">
-  <div class="toc-title">📚 목차 (클릭하면 바로 이동해요)</div>
-  <div class="toc-grid">
-    <a class="toc-item" href="#math"><span class="toc-dot" style="background:#A8CFFF;"></span> 1. 수학 루틴&amp;문제집</a>
-    <a class="toc-item" href="#eng"><span class="toc-dot" style="background:#9EE3C0;"></span> 2. 영어 루틴&amp;문제집</a>
-    <a class="toc-item" href="#hanja"><span class="toc-dot" style="background:#FFD98A;"></span> 3. 한자 루틴&amp;문제집</a>
-    <a class="toc-item" href="#read"><span class="toc-dot" style="background:#FFB8CC;"></span> 4. 독서 루틴</a>
-  </div>
-</div>
+<!-- ── 탭 ── -->
+<nav class="toc">
+  <a href="#math" onclick="showSection('math', event)">📐 수학</a>
+  <a href="#english" onclick="showSection('english', event)">🔤 영어</a>
+  <a href="#etc" onclick="showSection('etc', event)">📦 기타</a>
+</nav>
 
-<!-- ── 본문 ── -->
-<div class="content-wrap">
+<div class="wrap">
 
-  <!-- 수학 -->
-  <div class="step-card step-math" id="math">
-    <div class="step-head">
-      <div class="step-badge">📐</div>
-      <div>
-        <div class="step-title-kr">수학 루틴&amp;문제집</div>
-        <div class="step-title-sub">2-1 교과 심화까지, 한 단계씩 확장</div>
-      </div>
+  <!-- ============ 수학 ============ -->
+  <section class="cat-section" id="math">
+    <div class="section-head">
+      <span class="kicker">MATH</span>
+      <h2>📐 수학 루틴 &amp; 문제집</h2>
+      <p class="sub">2-1 교과 심화까지, 한 단계씩 확장했어요</p>
     </div>
-    <div class="step-body">
-
-      <div class="item-card">
-        <div class="item-head">
-          <div class="item-title">나 혼자 푼다 바빠 수학 문장제 2-1</div>
-          <div class="item-amount">하루 2장씩</div>
-        </div>
-        <div class="item-role"><strong>역할</strong> · 문제 이해력 + 서술형 대비하는 핵심 교재</div>
-        <div class="item-points">
-          <span class="point-title">💡 활용 포인트</span>
-          <ul>
-            <li>"왜 틀렸는지" 같이 읽어보기 → 독해력 연결</li>
-            <li>식 세우는 연습 → 사고 과정 훈련</li>
-            <li>빠르게 풀기보다 천천히 이해하며 풀기</li>
-          </ul>
-        </div>
-        <a class="item-link" href="https://link.coupang.com/a/ehzX86rIrc" target="_blank">🛒 쿠팡에서 보기</a>
-      </div>
-
-      <div class="item-card">
-        <div class="item-head">
-          <div class="item-title">그림으로 개념 잡는 초등수학 2-1</div>
-          <div class="item-amount">하루 4~5장씩</div>
-        </div>
-        <div class="item-role"><strong>역할</strong> · 그림과 무료 인강으로 개념을 익히는 초등 수학 개념 학습 교재</div>
-        <div class="item-points">
-          <span class="point-title">💡 활용 포인트</span>
-          <ul>
-            <li>먼저 무료 인강 시청 → 개념 이해하기</li>
-            <li>그림과 예시로 개념 확인 → 쉽게 익히기</li>
-            <li>문제 풀이보다 → 개념 설명할 수 있는지 확인하기</li>
-          </ul>
-        </div>
-        <a class="item-link" href="https://link.coupang.com/a/ehBXZPdXMW" target="_blank">🛒 쿠팡에서 보기</a>
-      </div>
-
-      <div class="item-card">
-        <div class="item-head">
-          <div class="item-title">영재 사고력수학 필즈 베이직 중 (초1용)</div>
-          <div class="item-amount">하루 2장씩</div>
-        </div>
-        <div class="item-role"><strong>역할</strong> · 단순 계산 넘어서 생각하는 힘 키우는 사고력 교재</div>
-        <div class="item-points">
-          <span class="point-title">💡 활용 포인트</span>
-          <ul>
-            <li>정답보다 과정 설명하게 하기</li>
-            <li>막히는 문제는 같이 고민 → 사고 확장</li>
-            <li>주 1회 정도로 → 과부하 없이 유지</li>
-          </ul>
-        </div>
-        <a class="item-link" href="https://link.coupang.com/a/f4iDu22yvB" target="_blank">🛒 쿠팡에서 보기</a>
-      </div>
-
-      <div class="item-card">
-        <div class="item-head">
-          <div class="item-title">최상위수학 S 2-1 (디딤돌)</div>
-          <div class="item-amount">하루 2장씩</div>
-        </div>
-        <div class="item-role"><strong>역할</strong> · 기본 개념에서 한 단계 더 나아가 심화 문제 해결력을 키우는 교재</div>
-        <div class="item-points">
-          <span class="point-title">💡 활용 포인트</span>
-          <ul>
-            <li>개념을 이해한 뒤 풀기 → 배운 개념을 다양한 문제에 적용하기</li>
-            <li>어려운 문제는 정답보다 → 어떻게 풀지 생각하는 과정에 집중</li>
-            <li>하루 1~2장씩 천천히 → 부담 없이 심화 문제에 익숙해지기</li>
-          </ul>
-        </div>
-        <a class="item-link" href="https://link.coupang.com/a/f4i815KvGC" target="_blank">🛒 쿠팡에서 보기</a>
-      </div>
-
+    <div class="intro-box">
+      1학기 동안에는 기본 개념과 문장제, 사고력 문제를 조금씩 풀어왔다면 여름방학부터는 <strong>2-1 교과 심화 문제</strong>도 시작했어요.<br><br>
+      바로 최상위 난이도로 넘어가기보다는 「디딤돌 최상위 수학S」로 아이의 현재 수준을 확인하면서 <strong>어려운 문제에 조금씩 익숙해지는 것</strong>부터 시작했답니다 😊
     </div>
-  </div>
+    <div class="click-hint">💡 표지 사진을 클릭하면 구매 페이지로 연결돼요</div>
+    <div class="grid" id="grid-math"></div>
+  </section>
 
-  <!-- 영어 -->
-  <div class="step-card step-eng" id="eng">
-    <div class="step-head">
-      <div class="step-badge">🔤</div>
-      <div>
-        <div class="step-title-kr">영어 루틴&amp;문제집</div>
-        <div class="step-title-sub">파닉스 마무리 → 사이트워드 + 낭독 + 라이팅</div>
-      </div>
+  <!-- ============ 영어 ============ -->
+  <section class="cat-section" id="english">
+    <div class="section-head">
+      <span class="kicker">ENGLISH</span>
+      <h2>🔤 영어 루틴 &amp; 문제집</h2>
+      <p class="sub">파닉스 마무리 → 사이트워드 + 낭독 + 기초 라이팅</p>
     </div>
-    <div class="step-body">
-
-      <div class="item-card">
-        <div class="item-head">
-          <div class="item-title">투빈맘's 영상 자료나눔 (영어 노출 영상 20선)</div>
-          <div class="item-amount">매일 60분 이상~</div>
-        </div>
-        <div class="item-role"><strong>역할</strong> · 영어를 공부가 아닌 일상 속에서 자연스럽게 익숙해지게 하는 영어 노출</div>
-        <div class="item-points">
-          <span class="point-title">💡 활용 포인트</span>
-          <ul>
-            <li>아이가 좋아하는 영상 위주로 → 영어에 대한 흥미 유지하기</li>
-            <li>모든 내용을 이해하려 하기보다 → 영어의 소리와 표현에 자연스럽게 익숙해지기</li>
-            <li>식사 시간 등을 활용해 꾸준히 → 부담 없이 영어 노출량 늘리기</li>
-          </ul>
-        </div>
-        <a class="item-link alt" href="https://www.instagram.com/reel/DbXI6fzJNiH/?utm_source=ig_web_copy_link" target="_blank">🎬 인스타에서 영상 20선 보기</a>
-      </div>
-
-      <div class="item-card">
-        <div class="item-head">
-          <div class="item-title">VIPKid Everyday English (다이노AI 복습)</div>
-          <div class="item-amount">하루 1회씩</div>
-        </div>
-        <div class="item-role"><strong>역할</strong> · 원어민 수업과 AI 복습을 통해 듣기·말하기를 자연스럽게 연습하는 영어 학습</div>
-        <div class="item-points">
-          <span class="point-title">💡 활용 포인트</span>
-          <ul>
-            <li>원어민 수업 시청 후 AI와 복습 → 배운 표현 바로 말해보기</li>
-            <li>발음 연습과 질문·대답을 반복 → 영어로 말하는 자신감 키우기</li>
-            <li>화상영어가 아직 부담스러운 시기 → AI로 편하게 말하기 경험 쌓기</li>
-          </ul>
-        </div>
-        <a class="item-link" href="https://kr.dinoai.ai/website/payment/sku/?id=26&channel=K2000GH&tracecode=IH2606009" target="_blank">🔗 다이노AI 보러가기</a>
-      </div>
-
-      <div class="item-card">
-        <div class="item-head">
-          <div class="item-title">Scholastic Nonfiction Sight Word Readers (Level A~D)</div>
-          <div class="item-amount">하루 3권씩</div>
-        </div>
-        <div class="item-role"><strong>역할</strong> · 자주 나오는 영어 단어를 익혀 영어 읽기의 기초를 만드는 학습</div>
-        <div class="item-points">
-          <span class="point-title">💡 활용 포인트</span>
-          <ul>
-            <li>자주 등장하는 단어부터 반복 → 보자마자 읽을 수 있도록 익숙해지기</li>
-            <li>외우는 것에 집중하기보다 → 보고 듣고 읽으며 자연스럽게 익히기</li>
-            <li>파닉스와 함께 꾸준히 노출 → 영어 문장을 읽는 힘 키우기</li>
-          </ul>
-        </div>
-        <a class="item-link" href="https://link.coupang.com/a/f4kPWwjpwy" target="_blank">🛒 쿠팡에서 보기</a>
-      </div>
-
-      <div class="item-card">
-        <div class="item-head">
-          <div class="item-title">낭독 루틴 (Scholastic 사이트워드 리더스 활용)</div>
-          <div class="item-amount">하루 1권씩</div>
-        </div>
-        <div class="item-role"><strong>역할</strong> · 영어책을 직접 소리 내어 읽으며 읽기 유창성과 자신감을 키우는 루틴</div>
-        <div class="item-points">
-          <span class="point-title">💡 활용 포인트</span>
-          <ul>
-            <li>짧고 쉬운 문장부터 소리 내어 읽기 → 영어로 읽는 것에 익숙해지기</li>
-            <li>틀릴 때마다 바로 고치기보다 → 끝까지 읽는 흐름 유지하기</li>
-            <li>반복해서 읽으며 → 자주 쓰이는 표현과 문장 구조 자연스럽게 익히기</li>
-          </ul>
-        </div>
-        <a class="item-link" href="https://link.coupang.com/a/f4kPWwjpwy" target="_blank">🛒 쿠팡에서 보기</a>
-      </div>
-
-      <div class="item-card">
-        <div class="item-head">
-          <div class="item-title">알파벳 라이팅 연습</div>
-          <div class="item-amount">하루 2장씩</div>
-        </div>
-        <div class="item-role"><strong>역할</strong> · 알파벳을 줄에 맞춰 쓰며 영어 쓰기의 기초를 다지는 연습</div>
-        <div class="item-points">
-          <span class="point-title">💡 활용 포인트</span>
-          <ul>
-            <li>대문자·소문자를 줄에 맞춰 쓰기 → 알파벳 위치와 모양 익히기</li>
-            <li>글자 모양과 간격을 천천히 확인 → 바르게 쓰는 습관 만들기</li>
-            <li>많은 양을 쓰기보다 짧게 반복 → 영어 쓰기에 대한 부담 없이 익숙해지기</li>
-          </ul>
-        </div>
-        <div class="item-note">※ 원본 게시물에 별도 구매 링크가 없어요 (프린트 연습지)</div>
-      </div>
-
+    <div class="intro-box">
+      영어는 1학기 동안 진행했던 파닉스를 마무리하고, 여름방학부터 <strong>사이트워드</strong>를 시작했어요. 형아 경빈이 때 활용했던 스콜라스틱 사이트워드를 성빈이도 시작했는데요 😊<br><br>
+      이번에는 단순히 사이트워드만 익히는 것이 아니라 <strong>집중듣기로 소리와 글자를 연결하고, 직접 소리 내어 낭독</strong>하면서 반복되는 사이트워드를 익히는 방식으로 진행하고 있어요.<br><br>
+      여기에 알파벳을 줄에 맞춰 써보는 <strong>기초 라이팅 연습</strong>까지 조금씩 추가했답니다 ✏️
     </div>
-  </div>
+    <div class="click-hint">💡 표지 사진을 클릭하면 관련 페이지로 연결돼요</div>
+    <div class="grid" id="grid-english"></div>
+  </section>
 
-  <!-- 한자 -->
-  <div class="step-card step-hanja" id="hanja">
-    <div class="step-head">
-      <div class="step-badge">🈷️</div>
-      <div>
-        <div class="step-title-kr">한자 루틴&amp;문제집</div>
-        <div class="step-title-sub">부담 없이, 뜻 중심으로</div>
-      </div>
+  <!-- ============ 기타 ============ -->
+  <section class="cat-section" id="etc">
+    <div class="section-head">
+      <span class="kicker">ETC</span>
+      <h2>📦 기타 (한자 · 독서)</h2>
+      <p class="sub">부담 없이, 매일 조금씩 쌓아가는 루틴</p>
     </div>
-    <div class="step-body">
-
-      <div class="item-card">
-        <div class="item-head">
-          <div class="item-title">기탄한자 B단계 (B1~B4)</div>
-          <div class="item-amount">하루 1~2장씩</div>
-        </div>
-        <div class="item-role"><strong>역할</strong> · 어휘력 + 문해력 연결되는 기초 한자 학습</div>
-        <div class="item-points">
-          <span class="point-title">💡 활용 포인트</span>
-          <ul>
-            <li>하루 1~2장 → 부담 없이 반복</li>
-            <li>뜻 중심으로 이해 → 암기 부담 줄이기</li>
-            <li>스티커 있는 쉬운 교재로 → 부담없이 시작하기</li>
-          </ul>
-        </div>
-        <a class="item-link" href="https://link.coupang.com/a/ehCuSiaRMG" target="_blank">🛒 쿠팡에서 보기</a>
-      </div>
-
+    <div class="intro-box">
+      한자는 <strong>어휘력과 문해력으로 연결되는 기초</strong>라 생각해서 부담 없는 교재로 하루 1~2장씩만 하고 있어요.<br><br>
+      독서는 <strong>혼자 읽는 경험을 쌓아 읽기 독립으로 연결</strong>하는 것을 목표로, 매일 조금씩이라도 혼자 읽는 시간을 갖고 있답니다 📖
     </div>
-  </div>
-
-  <!-- 독서 -->
-  <div class="step-card step-read" id="read">
-    <div class="step-head">
-      <div class="step-badge">📖</div>
-      <div>
-        <div class="step-title-kr">독서 루틴</div>
-        <div class="step-title-sub">혼자 읽는 힘, 읽기 독립으로</div>
-      </div>
-    </div>
-    <div class="step-body">
-
-      <div class="item-card">
-        <div class="item-head">
-          <div class="item-title">투빈맘's 책 자료나눔 (초등 저학년 읽기독립·과학·사회책 추천 모음)</div>
-          <div class="item-amount">하루 1권씩 (50p 전후 분량)</div>
-        </div>
-        <div class="item-role"><strong>역할</strong> · 혼자 책을 읽는 경험을 쌓으며 스스로 읽는 힘과 독서 습관을 기르는 과정</div>
-        <div class="item-points">
-          <span class="point-title">💡 활용 포인트</span>
-          <ul>
-            <li>아이가 혼자 읽을 수 있는 쉬운 책부터 → 읽기에 대한 자신감 키우기</li>
-            <li>모르는 단어마다 멈추기보다 → 문맥 속에서 내용을 이해하며 읽기</li>
-            <li>매일 조금씩이라도 혼자 읽는 시간 갖기 → 자연스럽게 읽기 독립으로 연결하기</li>
-          </ul>
-        </div>
-        <a class="item-link alt" href="https://www.instagram.com/2bin_mom/?hl=ko" target="_blank">📸 인스타에서 추천 도서 목록 보기</a>
-      </div>
-
-    </div>
-  </div>
+    <div class="click-hint">💡 표지 사진을 클릭하면 관련 페이지로 연결돼요</div>
+    <div class="grid" id="grid-etc"></div>
+  </section>
 
   <div class="summary-box">
-    <span class="summary-title">📘 투빈맘 한줄 정리</span>
-    엄마표는 정답이 있는 게 아니라, 아이에 맞게 계속 조율해가는 과정인 것 같아요💖<br><br>
-    읽어보시면서 "이건 우리 아이한테도 적용해볼 수 있겠다!" 싶은 부분 있으셨나요? 투빈맘은 앞으로도 계속 나눠볼게요😊
+    <strong>📘 투빈맘 한줄 정리</strong>
+    엄마표는 정답이 있는 게 아니라, 아이에 맞게 계속 조율해가는 과정인 것 같아요 💖<br><br>
+    읽어보시면서 "이건 우리 아이한테도 적용해볼 수 있겠다!" 싶은 부분 있으셨나요? 투빈맘은 앞으로도 계속 나눠볼게요 😊
   </div>
 
 </div>
 
 <!-- ── 푸터 ── -->
-<div class="footer">
+<footer>
   <div class="intro-box" style="text-align:left; max-width:560px; margin:0 auto 20px;">
     혹시 보시고, 궁금한 점이나 고민되는 부분 있으시면 편하게 DM 주세요 💕<br>
-    늦더라도 꼭 확인하고, 답변 드리고 있답니다! (DM 주고받으면 친밀감도 올라간다구요~ 아래 클릭)<br><br>
+    늦더라도 꼭 확인하고, 답변 드리고 있답니다! (DM 주고받으면 친밀감도 올라간다구요~ 😆 아래 클릭 👇🏻)<br><br>
     <a href="https://www.instagram.com/2bin_mom/?hl=ko" target="_blank" rel="noopener">📸 @2bin_mom 인스타 DM 보내기</a>
   </div>
-  <div class="warn">⚠️ 무단 복제·캡처·배포 금지 🚫<br>상업적 활용 시 법적 조치가 이루어질 수 있습니다.</div>
-  <div style="margin-top:10px;">© 2026 투빈맘 · <a href="https://www.instagram.com/2bin_mom" target="_blank">@2bin_mom</a></div>
-</div>
+  <div class="warn">⚠️ 본 자료는 투빈맘이 직접 정리한 콘텐츠입니다.<br>무단 복제·캡처·배포 금지 🚫<br>상업적 활용 시 법적 조치가 이루어질 수 있습니다.</div>
+  <div>이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</div>
+  <div style="margin-top:10px;">© 2026 투빈맘 · <a href="https://www.instagram.com/2bin_mom/?hl=ko" target="_blank" rel="noopener">@2bin_mom</a></div>
+</footer>
 
 <script>
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+/* =========================================================================
+   교재 데이터
+   linkType: "coupang" | "insta" | "site" | "none"
+   ========================================================================= */
+const ITEMS = {
+  math: [
+    {
+      slug:"math-01", ext:"png",
+      title:"나 혼자 푼다 바빠 수학 문장제 2-1",
+      amount:"하루 2장씩",
+      role:"문제 이해력 + 서술형 대비하는 핵심 교재",
+      points:[
+        "\"왜 틀렸는지\" 같이 읽어보기 → 독해력 연결",
+        "식 세우는 연습 → 사고 과정 훈련",
+        "빠르게 풀기보다 천천히 이해하며 풀기"
+      ],
+      link:"https://link.coupang.com/a/ehzX86rIrc", linkType:"coupang"
+    },
+    {
+      slug:"math-02", ext:"png",
+      title:"그림으로 개념 잡는 초등수학 2-1",
+      amount:"하루 4~5장씩",
+      role:"그림과 무료 인강으로 개념을 익히는 초등 수학 개념 학습 교재",
+      points:[
+        "먼저 무료 인강 시청 → 개념 이해하기",
+        "그림과 예시로 개념 확인 → 쉽게 익히기",
+        "문제 풀이보다 → 개념 설명할 수 있는지 확인하기"
+      ],
+      link:"https://link.coupang.com/a/ehBXZPdXMW", linkType:"coupang"
+    },
+    {
+      slug:"math-03", ext:"png",
+      title:"영재 사고력수학 필즈 베이직 중 (초1용)",
+      amount:"하루 2장씩",
+      role:"단순 계산 넘어서 생각하는 힘 키우는 사고력 교재",
+      points:[
+        "정답보다 과정 설명하게 하기",
+        "막히는 문제는 같이 고민 → 사고 확장",
+        "주 1회 정도로 → 과부하 없이 유지"
+      ],
+      link:"https://link.coupang.com/a/f4iDu22yvB", linkType:"coupang"
+    },
+    {
+      slug:"math-04", ext:"png",
+      title:"디딤돌 최상위 수학S 2-1",
+      amount:"하루 2장씩",
+      role:"기본 개념에서 한 단계 더 나아가 심화 문제 해결력을 키우는 교재",
+      points:[
+        "개념을 이해한 뒤 풀기 → 배운 개념을 다양한 문제에 적용하기",
+        "어려운 문제는 정답보다 → 어떻게 풀지 생각하는 과정에 집중",
+        "하루 1~2장씩 천천히 → 부담 없이 심화 문제에 익숙해지기"
+      ],
+      link:"https://link.coupang.com/a/f4i815KvGC", linkType:"coupang"
+    }
+  ],
+  english: [
+    {
+      slug:"eng-01", ext:"jpg",
+      title:"영어 노출 영상 20선 (투빈맘's 영상 자료나눔)",
+      amount:"매일 60분 이상~",
+      role:"영어를 공부가 아닌 일상 속에서 자연스럽게 익숙해지게 하는 영어 노출",
+      points:[
+        "아이가 좋아하는 영상 위주로 → 영어에 대한 흥미 유지하기",
+        "모든 내용을 이해하려 하기보다 → 영어의 소리와 표현에 자연스럽게 익숙해지기",
+        "식사 시간 등을 활용해 꾸준히 → 부담 없이 영어 노출량 늘리기"
+      ],
+      link:"https://www.instagram.com/reel/DbXI6fzJNiH/?utm_source=ig_web_copy_link", linkType:"insta"
+    },
+    {
+      slug:"eng-02", ext:"jpg",
+      title:"VIPKid Everyday English + 다이노AI 복습",
+      amount:"하루 1회씩",
+      role:"원어민 수업과 AI 복습을 통해 듣기·말하기를 자연스럽게 연습하는 영어 학습",
+      points:[
+        "원어민 수업 시청 후 AI와 복습 → 배운 표현 바로 말해보기",
+        "발음 연습과 질문·대답을 반복 → 영어로 말하는 자신감 키우기",
+        "화상영어가 아직 부담스러운 시기 → AI로 편하게 말하기 경험 쌓기"
+      ],
+      link:"https://kr.dinoai.ai/website/payment/sku/?id=26&channel=K2000GH&tracecode=IH2606009", linkType:"site"
+    },
+    {
+      slug:"eng-03", ext:"jpg",
+      title:"Scholastic Nonfiction Sight Word Readers (Level A~D)",
+      amount:"하루 3권씩",
+      role:"자주 나오는 영어 단어를 익혀 영어 읽기의 기초를 만드는 학습",
+      points:[
+        "자주 등장하는 단어부터 반복 → 보자마자 읽을 수 있도록 익숙해지기",
+        "외우는 것에 집중하기보다 → 보고 듣고 읽으며 자연스럽게 익히기",
+        "파닉스와 함께 꾸준히 노출 → 영어 문장을 읽는 힘 키우기"
+      ],
+      link:"https://link.coupang.com/a/f4kPWwjpwy", linkType:"coupang"
+    },
+    {
+      slug:"eng-04", ext:"jpg",
+      title:"낭독 루틴 (사이트워드 리더스 활용)",
+      amount:"하루 1권씩",
+      role:"영어책을 직접 소리 내어 읽으며 읽기 유창성과 자신감을 키우는 루틴",
+      points:[
+        "짧고 쉬운 문장부터 소리 내어 읽기 → 영어로 읽는 것에 익숙해지기",
+        "틀릴 때마다 바로 고치기보다 → 끝까지 읽는 흐름 유지하기",
+        "반복해서 읽으며 → 자주 쓰이는 표현과 문장 구조 자연스럽게 익히기"
+      ],
+      link:"https://link.coupang.com/a/f4kPWwjpwy", linkType:"coupang"
+    },
+    {
+      slug:"eng-05", ext:"jpg",
+      title:"알파벳 라이팅 연습",
+      amount:"하루 2장씩",
+      role:"알파벳을 줄에 맞춰 쓰며 영어 쓰기의 기초를 다지는 연습",
+      points:[
+        "대문자·소문자를 줄에 맞춰 쓰기 → 알파벳 위치와 모양 익히기",
+        "글자 모양과 간격을 천천히 확인 → 바르게 쓰는 습관 만들기",
+        "많은 양을 쓰기보다 짧게 반복 → 영어 쓰기에 대한 부담 없이 익숙해지기"
+      ],
+      link:"", linkType:"none", noLinkText:"프린트 연습지 (별도 구매처 없어요)"
+    }
+  ],
+  etc: [
+    {
+      slug:"etc-01", ext:"png",
+      title:"기탄한자 B단계 (B1~B4)",
+      amount:"하루 1~2장씩",
+      role:"어휘력 + 문해력 연결되는 기초 한자 학습",
+      points:[
+        "하루 1~2장 → 부담 없이 반복",
+        "뜻 중심으로 이해 → 암기 부담 줄이기",
+        "스티커 있는 쉬운 교재로 → 부담없이 시작하기"
+      ],
+      link:"https://link.coupang.com/a/ehCuSiaRMG", linkType:"coupang"
+    },
+    {
+      slug:"etc-02", ext:"jpg",
+      title:"독서 루틴 (투빈맘's 책 자료나눔)",
+      amount:"하루 1권씩 (50p 전후)",
+      role:"혼자 책을 읽는 경험을 쌓으며 스스로 읽는 힘과 독서 습관을 기르는 과정",
+      points:[
+        "아이가 혼자 읽을 수 있는 쉬운 책부터 → 읽기에 대한 자신감 키우기",
+        "모르는 단어마다 멈추기보다 → 문맥 속에서 내용을 이해하며 읽기",
+        "매일 조금씩이라도 혼자 읽는 시간 갖기 → 자연스럽게 읽기 독립으로 연결하기"
+      ],
+      link:"https://2binmom.github.io/book-guide/", linkType:"site"
+    }
+  ]
+};
+
+const LINK_LABEL = {
+  coupang: "🛒 쿠팡에서 보기",
+  insta:   "📸 인스타에서 보기",
+  site:    "🔗 사이트 바로가기"
+};
+
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function cardHTML(item){
+  const img = "images/" + item.slug + "." + item.ext;
+  const hasLink = item.linkType !== "none" && item.link;
+  const rel = item.linkType === "coupang" ? "noopener nofollow sponsored" : "noopener";
+  const coverClass = "cover link-" + item.linkType;
+  const points = item.points.map(p => `<li>${esc(p)}</li>`).join("");
+
+  const coverInner = `
+      <span class="amount-badge">${esc(item.amount)}</span>
+      <img src="${img}" alt="${esc(item.title)} 표지" loading="lazy"
+           onerror="this.style.display='none'; this.parentElement.insertAdjacentText('beforeend','📘');">`;
+
+  const cover = hasLink
+    ? `<a class="${coverClass}" href="${esc(item.link)}" target="_blank" rel="${rel}" aria-label="${esc(item.title)} 페이지로 이동">${coverInner}</a>`
+    : `<div class="${coverClass}">${coverInner}</div>`;
+
+  const title = hasLink
+    ? `<a href="${esc(item.link)}" target="_blank" rel="${rel}">${esc(item.title)}</a>`
+    : esc(item.title);
+
+  const action = hasLink
+    ? `<a class="buy-link${item.linkType === "coupang" ? "" : " alt"}" href="${esc(item.link)}" target="_blank" rel="${rel}">${LINK_LABEL[item.linkType]}</a>`
+    : `<div class="no-link">${esc(item.noLinkText || "구매 링크 없음")}</div>`;
+
+  return `
+    <div class="card" id="card-${item.slug}">
+      ${cover}
+      <div class="card-body">
+        <h3>${title}</h3>
+        <p class="role">${esc(item.role)}</p>
+        <div class="points"><strong>💡 활용 포인트</strong><ul>${points}</ul></div>
+        ${action}
+      </div>
+    </div>`;
+}
+
+function renderAll(){
+  Object.keys(ITEMS).forEach(key => {
+    const el = document.getElementById("grid-" + key);
+    if (el) el.innerHTML = ITEMS[key].map(cardHTML).join("");
+  });
+}
+
+function showSection(id, evt, opts){
+  opts = opts || {};
+  if (evt) evt.preventDefault();
+  document.querySelectorAll(".cat-section").forEach(s => s.classList.toggle("active", s.id === id));
+  document.querySelectorAll("nav.toc a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + id));
+  if (!opts.skipScroll){
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+  /* 해시를 남기면 새로고침 시 브라우저가 그 위치로 자동 스크롤해버려서,
+     첫 진입(기본 탭)일 때는 해시를 쓰지 않는다 */
+  if (!opts.skipHash) history.replaceState(null, "", "#" + id);
+}
+
+function initActiveSection(){
+  const hash = location.hash.replace("#", "");
+  const valid = ["math", "english", "etc"];
+  const hasHash = valid.indexOf(hash) >= 0;
+  const target = hasHash ? hash : "math";
+  showSection(target, null, {skipScroll:true, skipHash:!hasHash});
+  if (!hasHash){
+    /* 브라우저가 뒤늦게 스크롤을 복원하는 경우까지 덮어쓴다 */
+    window.scrollTo(0, 0);
+    setTimeout(function(){ window.scrollTo(0, 0); }, 0);
+    window.addEventListener("load", function(){ window.scrollTo(0, 0); });
+  }
+}
+
 function shareKakao(btn){
   var url = location.href;
   if (navigator.share){
@@ -658,6 +568,9 @@ function shareKakao(btn){
     btn.textContent = "💬 카톡으로 공유";
   }, ok ? 1800 : 4000);
 }
+
+renderAll();
+initActiveSection();
 </script>
 </body>
 </html>
