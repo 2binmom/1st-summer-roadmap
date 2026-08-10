@@ -602,7 +602,7 @@ const ITEMS = {
         "원어민 수업 시청 후 AI와 복습 → 배운 표현 바로 말해보기",
         "발음 연습과 질문·대답을 반복 → 영어로 말하는 자신감 키우기",
         "화상영어가 아직 부담스러운 시기 → AI로 편하게 말하기 경험 쌓기",
-        "할인 코드: 1년 DINO8584 / 1개월 DINO3012 → 결제 시 입력하기"
+        "**할인 코드: 1년 DINO8584 / 1개월 DINO3012 → 결제 시 입력하기**"
       ],
       link:"https://kr.dinoai.ai/website/landingpage/login/?channel=Bf8Dc5m", linkType:"site"
     },
@@ -687,7 +687,7 @@ function cardHTML(item, catKey){
   const hasLink = item.linkType !== "none" && item.link;
   const rel = item.linkType === "coupang" ? "noopener nofollow sponsored" : "noopener";
   const coverClass = "cover link-" + item.linkType;
-  const points = item.points.map(p => `<li>${esc(p)}</li>`).join("");
+  const points = item.points.map(p => `<li>${esc(p).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")}</li>`).join("");
 
   const coverInner = `
       <span class="amount-badge">${esc(item.amount)}</span>
